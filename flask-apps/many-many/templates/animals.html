@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block header %}{{pageTitle}}{% endblock %}
+{% block title %}Showing Animals{% endblock %}
+
+
+{% block content %}
+
+<table>
+  <tr>
+    <th>Animal ID</th>
+    <th>Animal Name</th>
+    <th>Organic/Robot</th>
+    <th>Base Melee Lvl</th>
+    <th>Base Defense Lvl</th>
+    <th>Faction ID</th>
+  </tr>
+  {% for row in animalList %}
+  <tr>
+    <td>
+      {{row[0]}}
+    </td>
+    <td>
+      {{row[1]}}
+    </td>
+    <td>
+      {{row[2]}}
+    </td>
+     <td>
+      {{row[3]}}
+    </td>
+    <td>
+      {{row[4]}}
+    </td>
+    <td>
+      {{row[5]}}
+    </td>
+    <td>
+      <a href="/showZones?animalID={{row[0]}}">View Zones Containing Animal</a><br />
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<h3>Add New Animal</h3>
+<body>
+<p>
+<form action="">
+  Animal Name: <input type="text" name="name" /><br />
+  Organic/Robot:
+  <select name="organicORrobot">
+    <option value="organic" selected>Organic</option>
+    <option value="robot">Robot</option>
+  </select><br />
+  Base Melee: <input type="text" name="baseMelee" /><br />
+  Base Defense: <input type="text" name="baseDefense" /><br />
+  Faction ID: <input type="text" name="factionID" /><br />
+  <input type="submit" value="SUBMIT">
+</form>
+</p>
+</body>
+
+{% endblock %}

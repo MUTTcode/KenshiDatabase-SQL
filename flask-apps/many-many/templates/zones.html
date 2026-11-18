@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block header %}{{pageTitle}}{% endblock %}
+{% block title %}Showing Zones{% endblock %}
+
+
+{% block content %}
+
+<table>
+  <tr>
+    <th>Zone ID</th>
+    <th>Zone Name</th>
+    <th>Environment Arid</th>
+    <th>Environment Green</th>
+    <th>Environment Swamp</th>
+  </tr>
+  {% for row in zoneList %}
+  <tr>
+    <td>
+      {{row[0]}}
+    </td>
+    <td>
+      {{row[1]}}
+    </td>
+    <td>
+      {{row[2]}}
+    </td>
+      <td>
+      {{row[3]}}
+    </td>
+    <td>
+      {{row[4]}}
+    </td>
+    <td>
+      <a href="/showAnimals?zoneID={{row[0]}}">View Animals in Zone</a><br />
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if otherzones %}
+<form>
+  <select name="add_animal_spawn_id">
+    <option>Add this animal to a new zone</option>
+    {% for otherzone in otherzones %}
+    <option value='{{ otherzone[0] }}'>ZoneID: {{otherzone[0]}} --- {{otherzone[1]}}    
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit" value="Submit">ADD</button>
+  <input type="hidden" name="animalID" value="{{ animalID }}" /> 
+</form>
+{% endif %}
+
+{% endblock %}

@@ -32,7 +32,7 @@ CREATE TABLE `animals` (
   PRIMARY KEY (`animalID`),
   KEY `fk_factionID` (`factionID`),
   CONSTRAINT `fk_factionID` FOREIGN KEY (`factionID`) REFERENCES `factions` (`factionID`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -41,7 +41,7 @@ CREATE TABLE `animals` (
 
 LOCK TABLES `animals` WRITE;
 /*!40000 ALTER TABLE `animals` DISABLE KEYS */;
-INSERT INTO `animals` VALUES (1,'BeakThing','organic',35,35,3),(2,'Bonedog','organic',20,20,4),(3,'Gorillo','organic',60,60,6);
+INSERT INTO `animals` VALUES (1,'BeakThing','organic',35,35,3),(2,'Bonedog','organic',20,20,4),(3,'Gorillo','organic',60,60,6),(12,'test','organic',1,2,3);
 /*!40000 ALTER TABLE `animals` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -95,7 +95,7 @@ CREATE TABLE `spawn` (
 
 LOCK TABLES `spawn` WRITE;
 /*!40000 ALTER TABLE `spawn` DISABLE KEYS */;
-INSERT INTO `spawn` VALUES (11,1),(1,2),(3,2),(11,2),(11,3);
+INSERT INTO `spawn` VALUES (11,1),(1,2),(3,2),(11,2),(11,3),(1,12),(2,12);
 /*!40000 ALTER TABLE `spawn` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -168,4 +168,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-13  3:50:33
+-- Dump completed on 2026-11-18  6:46:17
