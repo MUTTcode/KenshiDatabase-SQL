@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block header %}{{pageTitle}}{% endblock %}
+{% block title %}Town Information{% endblock %}
+
+{% block content %}
+
+<form action="">
+  <h2>Information for Town: "{{townName}}" -- ID: {{townID}}<input type="hidden" name="townID" value="{{townID}}"><br /></h2>
+  Town Name: <input type="text" name="townname" value="{{townName}}"><br />
+  Zone ID: <input type="text" name="townZoneID" value="{{townZoneID}}"><br />
+  Major Town?:
+  <select name="isMajor">
+    <option value="1" selected>Major</option>
+    <option value="0">Not Major</option>
+  </select><br />
+  Number of Buildings: <input type="text" name="numBuilding" value="{{numBuilding}}" /><br />
+  Faction ID: <input type="text" name="townFactionID" value="{{townFactionID}}" /><br />
+  Unique Building: <input type="text" name="uniqueBuilding" value="{{uniqueBuilding}}" /><br />
+  <input type="submit" value="UPDATE">
+</form>
+
+<h2>Town Faction</h2>
+<table>
+  <tr>
+    <th>Faction ID</th>
+    <th>Faction Name</th>
+  </tr>
+{% for row in townFaction%}
+  <tr>
+    <td>{{row[0]}}</td>
+    <td>{{row[1]}}</td>
+    <td><a href="showFactionInfo?ID={{row[0]}}">View Faction</a></td>
+  </tr>
+{% endfor %}
+</table>
+
+<h2>Town Zone</h2>
+<table>
+  <tr>
+    <th>Zone ID</th>
+    <th>Zone Name</th>
+  </tr>
+{% for row in townZone%}
+  <tr>
+    <td>{{row[0]}}</td>
+    <td>{{row[1]}}</td>
+    <td><a href="showZoneInfo?ID={{row[0]}}">View Zone</a></td>
+  </tr>
+{% endfor %}
+</table>
+{% endblock %}

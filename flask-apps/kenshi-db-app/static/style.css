@@ -1,0 +1,20 @@
+body {
+    background-color: white;
+  }
+  
+  h1 {
+    color: black;
+    margin-left: 20px;
+  }
+  p {
+    color: black;
+    margin-left: 30px;
+  }
+
+ table, th, td {
+    border: 1px ridge;
+  }
+
+  td:nth-child(even), th:nth-child(even) {
+  background-color: #cea314a1;
+  }

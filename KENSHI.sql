@@ -32,7 +32,7 @@ CREATE TABLE `animals` (
   PRIMARY KEY (`animalID`),
   KEY `fk_factionID` (`factionID`),
   CONSTRAINT `fk_factionID` FOREIGN KEY (`factionID`) REFERENCES `factions` (`factionID`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -41,7 +41,7 @@ CREATE TABLE `animals` (
 
 LOCK TABLES `animals` WRITE;
 /*!40000 ALTER TABLE `animals` DISABLE KEYS */;
-INSERT INTO `animals` VALUES (1,'BeakThing','organic',35,35,3),(2,'Bonedog','organic',20,20,4),(3,'Gorillo','organic',60,60,6),(12,'test','organic',1,2,3);
+INSERT INTO `animals` VALUES (1,'BeakThing','organic',35,35,3),(2,'Bonedog','organic',20,20,4),(3,'Gorillo','organic',60,60,6),(12,'test','organic',1,6,3);
 /*!40000 ALTER TABLE `animals` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -59,7 +59,7 @@ CREATE TABLE `factions` (
   `factionRace` text,
   `uniqueUnit` text,
   PRIMARY KEY (`factionID`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -68,7 +68,7 @@ CREATE TABLE `factions` (
 
 LOCK TABLES `factions` WRITE;
 /*!40000 ALTER TABLE `factions` DISABLE KEYS */;
-INSERT INTO `factions` VALUES (1,'TheHolyNation','HolyLordPhoenix','Greenlander','Paladin'),(2,'UnitedCities','EmperorTengu','Diverse','Samurai'),(3,'Gutters',NULL,'Gutter','BeakThingAdult'),(4,'Wolves',NULL,'Wolf','BonedogAdult'),(5,'ShekKingdom','EsataTheStoneGolem','Shek','ShekWarrior'),(6,'Gorillos','GreatWhiteGorillo','WhiteGorillo','GorilloAdult');
+INSERT INTO `factions` VALUES (1,'TheHolyNation','HolyLordPhoenix','Greenlander','Paladin'),(2,'UnitedCities','EmperorTengu','Diverse','Samurai'),(3,'Gutters',NULL,'Gutter','BeakThingAdult'),(4,'Wolves',NULL,'Wolf','BonedogAdult'),(5,'ShekKingdom','EsataTheStoneGolem','Shek','ShekWarrior'),(6,'Gorillos','GreatWhiteGorillo','WhiteGorillo','GorilloAdult'),(8,'test','test','test','test'),(10,'test3','test3','test35','test366'),(11,'test5','test5','test5','test5');
 /*!40000 ALTER TABLE `factions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -95,7 +95,7 @@ CREATE TABLE `spawn` (
 
 LOCK TABLES `spawn` WRITE;
 /*!40000 ALTER TABLE `spawn` DISABLE KEYS */;
-INSERT INTO `spawn` VALUES (11,1),(1,2),(3,2),(11,2),(11,3),(1,12),(2,12);
+INSERT INTO `spawn` VALUES (11,1),(1,2),(3,2),(11,2),(11,3),(1,12),(2,12),(3,12);
 /*!40000 ALTER TABLE `spawn` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -119,7 +119,7 @@ CREATE TABLE `towns` (
   KEY `fk_townFactionID` (`townFactionID`),
   CONSTRAINT `fk_townFactionID` FOREIGN KEY (`townFactionID`) REFERENCES `factions` (`factionID`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `town_ibfk_1` FOREIGN KEY (`townZoneID`) REFERENCES `zones` (`zoneID`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -128,7 +128,7 @@ CREATE TABLE `towns` (
 
 LOCK TABLES `towns` WRITE;
 /*!40000 ALTER TABLE `towns` DISABLE KEYS */;
-INSERT INTO `towns` VALUES (1,'BadTeeth',1,1,30,1,NULL),(2,'Admag',3,1,18,5,NULL);
+INSERT INTO `towns` VALUES (1,'BadTeeth',1,1,30,1,NULL),(2,'Admag',3,1,18,5,NULL),(14,'testtown4',1,1,14,1,'testb2');
 /*!40000 ALTER TABLE `towns` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -146,7 +146,7 @@ CREATE TABLE `zones` (
   `environGreen` float DEFAULT NULL,
   `environSwamp` float DEFAULT NULL,
   PRIMARY KEY (`zoneID`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -155,7 +155,7 @@ CREATE TABLE `zones` (
 
 LOCK TABLES `zones` WRITE;
 /*!40000 ALTER TABLE `zones` DISABLE KEYS */;
-INSERT INTO `zones` VALUES (1,'OkransPride',0,100,0),(2,'TheSwamp',0,0,100),(3,'StennDesert',100,0,0),(11,'Vain',50,50,20);
+INSERT INTO `zones` VALUES (1,'OkransPride',0,100,0),(2,'TheSwamp',0,0,100),(3,'StennDesert',100,0,0),(11,'Vain',50,50,20),(12,'test5',14,13,15);
 /*!40000 ALTER TABLE `zones` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -168,4 +168,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-18  6:46:17
+-- Dump completed on 2026-11-30  4:16:01

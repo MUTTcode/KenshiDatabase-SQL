@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block header %}{{pageTitle}}{% endblock %}
+{% block title %}Faction Information{% endblock %}
+
+
+{% block content %}
+
+
+<form action="">
+  <h2>Information for Faction: "{{factionName}}" -- ID: {{factionID}}  <input type="hidden" name="factionID" value="{{factionID}}"><br /></h2>
+  Faction Name: <input type="text" name="factionName" value="{{factionName}}"><br />
+  Leader Name: <input type="text" name="leaderName" value="{{factionLeaderName}}"><br />
+  Race/Species: <input type="text" name="factionRace" value="{{factionRace}}"><br />
+  Unique Unit: <input type="text" name="uniqueUnit" value="{{factionUniqueUnit}}"><br />
+  <input type="submit" value="UPDATE">
+</form>
+
+<h2>Faction Towns</h2>
+<table>
+  <tr>
+    <th>Town ID</th>
+    <th>Town Name</th>
+    <th>Town Zone ID</th>
+    <th>Major Town(T/F)</th>
+    <th>Number of Buildings</th>
+    <th>Unique Building</th>
+  </tr>
+{% for row in townFactions%}
+  <tr>
+    <td>{{row[0]}}</td>
+    <td>{{row[1]}}</td>
+    <td>{{row[2]}}</td>
+    <td>{{row[3]}}</td>
+    <td>{{row[4]}}</td>
+    <td>{{row[6]}}</td>
+    <td><a href="showTownInfo?townID={{row[0]}}">View Town</a></td>
+    <td><a href="showFactionInfo?del_town_id={{row[0]}}&factionID={{factionID}}">Delete Town from Faction</a></td>
+  </tr>
+{% endfor %}
+</table>
+{% endblock %}
