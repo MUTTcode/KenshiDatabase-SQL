@@ -5,49 +5,54 @@
 
 
 {% block content %}
-<table>
-  <tr>
-    <th>Faction ID</th>
-    <th>Faction Name</th>
-    <th>Leader Name</th>
-    <th>Faction Race</th>
-    <th>Unique Unit</th>
-  </tr>
-  {% for row in factionList %}
-  <tr>
-    <td>
-      {{row[0]}}
-    </td>
-    <td>
-      {{row[1]}}
-    </td>
-    <td>
-      {{row[2]}}
-    </td>
+<div class="transbox">
+  <table>
+    <tr>
+      <th>Faction ID</th>
+      <th>Faction Name</th>
+      <th>Leader Name</th>
+      <th>Faction Race</th>
+      <th>Unique Unit</th>
+    </tr>
+    {% for row in factionList %}
+    <tr>
       <td>
-      {{row[3]}}
-    </td>
-    <td>
-      {{row[4]}}
-    </td>
-    <td>
-      <a href="/showFactionInfo?factionID={{row[0]}}">View Faction</a><br />
-      <a href="/showFactions?delete_faction_id={{row[0]}}">Delete Faction</a><br />
-    </td>
-  </tr>
-  {% endfor %}
-</table>
+        {{row[0]}}
+      </td>
+      <td>
+        {{row[1]}}
+      </td>
+      <td>
+        {{row[2]}}
+      </td>
+        <td>
+        {{row[3]}}
+      </td>
+      <td>
+        {{row[4]}}
+      </td>
+      <td>
+        <a href="/showFactionInfo?factionID={{row[0]}}">View Faction</a><br />
+        <a href="/showFactions?delete_faction_id={{row[0]}}">Delete Faction</a><br />
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
 <body>
+<div class="transbox">
 <p>
-<h3>Add New Faction</h3>
-<form action="">
-  Faction Name: <input type="text" name="newFactionName" /><br />
-  Leader Name: <input type="text" name="newLeaderName" /><br />
-  Faction Race: <input type="text" name="newFactionRace" /><br />
-  Unique Unit: <input type="text" name="newUniqueUnit" /><br />
-  Add Faction: <button type="submit" value="SUBMIT">ADD</button>
-</form>
-</p>
+  <h3>Add New Faction</h3>
+  <form action="">
+    Faction Name: <input type="text" name="newFactionName" /><br />
+    Leader Name: <input type="text" name="newLeaderName" /><br />
+    Faction Race: <input type="text" name="newFactionRace" /><br />
+    Unique Unit: <input type="text" name="newUniqueUnit" /><br />
+    Add Faction: <button type="submit" value="SUBMIT">ADD</button>
+  </form>
+  </p>
+</div>
 </body>
 
 {% endblock %}

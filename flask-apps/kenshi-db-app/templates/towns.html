@@ -5,64 +5,75 @@
 
 
 {% block content %}
-
-<table>
-  <tr>
-    <th>Town ID</th>
-    <th>Town Name</th>
-    <th>Town Zone ID</th>
-    <th>Major?</th>
-    <th>Number of Buildings</th>
-    <th>Town Faction ID</th>
-    <th>Unique Building</th>
-  </tr>
-  {% for row in townList %}
-  <tr>
-    <td>
-      {{row[0]}}
-    </td>
-    <td>
-      {{row[1]}}
-    </td>
-    <td>
-      {{row[2]}}
-    </td>
+<div class="transbox">
+  <table>
+    <tr>
+      <th>Town ID</th>
+      <th>Town Name</th>
+      <th>Town Zone ID</th>
+      <th>Major?</th>
+      <th>Number of Buildings</th>
+      <th>Town Faction ID</th>
+      <th>Unique Building</th>
+    </tr>
+    {% for row in townList %}
+    <tr>
       <td>
-      {{row[3]}}
-    </td>
-    <td>
-      {{row[4]}}
-    </td>
-    <td>
-      {{row[5]}}
-    </td>
-    <td>
-      {{row[6]}}
-    </td>
-    <td>
-      <a href="/showTownInfo?townID={{row[0]}}">View Town</a><br />
-      <a href="/showTowns?del_town_id={{row[0]}}">Delete Town</a><br />
-    </td>
-  </tr>
-  {% endfor %}
-</table>
-<h3>Add New Town</h3>
-<body>
-<p>
-<form action="">
-  Town Name: <input type="text" name="newTownName" /><br />
-  Zone ID: <input type="text" name="newTownZoneID" /><br />
-  Major Town?:
-  <select name="newIsMajor">
-    <option value="1" selected>Major</option>
-    <option value="0">Not Major</option>
-  </select><br />
-  Number of Buildings: <input type="text" name="newNumBuilding" /><br />
-  Faction ID: <input type="text" name="newTownFactionID" /><br />
-  Unique Building: <input type="text" name="newUniqueBuilding" /><br />
-  Add Town: <button type="submit" value="SUBMIT">ADD</button>
-</form>
-</p>
-</body>
+        {{row[0]}}
+      </td>
+      <td>
+        {{row[1]}}
+      </td>
+      <td>
+        {{row[2]}}
+      </td>
+        <td>
+        {{row[3]}}
+      </td>
+      <td>
+        {{row[4]}}
+      </td>
+      <td>
+        {{row[5]}}
+      </td>
+      <td>
+        {{row[6]}}
+      </td>
+      <td>
+        <a href="/showTownInfo?townID={{row[0]}}">View Town</a><br />
+        <a href="/showTowns?del_town_id={{row[0]}}">Delete Town</a><br />
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
 
+<div class="transbox">
+  <p>
+    <h3>Add New Town</h3>
+    <form action="">
+      Town Name: <input type="text" name="newTownName" /><br />
+      Zone:  
+      <select id="register" name="newTownZoneID">
+        {% for row in all_zones %}
+        <option value="{{row[0]}}">Zone ID: {{row[0]}} - {{row[1]}}</option>
+        {% endfor %}
+      </select><br />
+      Major Town?:
+      <select name="newIsMajor">
+        <option value="1">Major</option>
+        <option value="0">Not Major</option>
+      </select><br />
+      Number of Buildings: <input type="text" name="newNumBuilding" /><br />
+      Faction:
+        <select id="register" name="newTownFactionID">
+          {% for row in all_factions %}
+          <option value="{{row[0]}}">Faction ID: {{row[0]}} - {{row[1]}}</option>
+          {% endfor %}
+        </select><br />
+      Unique Building: <input type="text" name="newUniqueBuilding" /><br />
+      Add Town: <button type="submit" value="SUBMIT">ADD</button>
+    </form>
+  </p>
+</div>
 {% endblock %}

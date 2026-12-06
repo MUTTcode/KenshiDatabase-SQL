@@ -5,44 +5,49 @@
 
 
 {% block content %}
-<table>
-  <tr>
-    <th>Zone ID</th>
-    <th>Zone Name</th>
-    <th>Environment Arid</th>
-    <th>Environment Green</th>
-    <th>Environment Swamp</th>
-  </tr>
-  {% for row in zoneList %}
-  <tr>
-    <td>
-      {{row[0]}}
-    </td>
-    <td>
-      {{row[1]}}
-    </td>
-    <td>
-      {{row[2]}}
-    </td>
+<div class="transbox">
+  <table>
+    <tr>
+      <th>Zone ID</th>
+      <th>Zone Name</th>
+      <th>Environment Arid</th>
+      <th>Environment Green</th>
+      <th>Environment Swamp</th>
+    </tr>
+    {% for row in zoneList %}
+    <tr>
       <td>
-      {{row[3]}}
-    </td>
-    <td>
-      {{row[4]}}
-    </td>
-    <td>
-      <a href="/showZoneInfo?zoneID={{row[0]}}">View Zone</a><br />
-      <a href="/showZones?del_zone_id={{row[0]}}">Delete Zone</a><br />
-    </td>
-  </tr>
-  {% endfor %}
-</table>
-<h3>Add New Zone</h3>
-<form action="">
-  Zone Name: <input type="text" name="newZoneName" /><br />
-  Environment Arid Percent: <input type="text" name="newEnvArid" /><br />
-  Environment Arid Percent: <input type="text" name="newEnvGreen" /><br />
-  Environment Arid Percent: <input type="text" name="newEnvSwamp" /><br />
-  Add Zone: <button type="submit" value="SUBMIT">ADD</button>
-</form>
+        {{row[0]}}
+      </td>
+      <td>
+        {{row[1]}}
+      </td>
+      <td>
+        {{row[2]}}
+      </td>
+        <td>
+        {{row[3]}}
+      </td>
+      <td>
+        {{row[4]}}
+      </td>
+      <td>
+        <a href="/showZoneInfo?zoneID={{row[0]}}">View Zone</a><br />
+        <a href="/showZones?del_zone_id={{row[0]}}">Delete Zone</a><br />
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="transbox">
+  <h3>Add New Zone</h3>
+  <form action="">
+    Zone Name: <input type="text" name="newZoneName" /><br />
+    Environment Arid Percent: <input type="text" name="newEnvArid" /><br />
+    Environment Arid Percent: <input type="text" name="newEnvGreen" /><br />
+    Environment Arid Percent: <input type="text" name="newEnvSwamp" /><br />
+    Add Zone: <button type="submit" value="SUBMIT">ADD</button>
+  </form>
+</div>
 {% endblock %}

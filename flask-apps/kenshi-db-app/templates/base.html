@@ -3,10 +3,23 @@
 
 <head>
    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-   <title>{% block title %}{% endblock %} - Kenshi ManyMany</title>
-   <style>
-   th, td {
+   <title>{% block title %}{% endblock %} - Kenshi Database</title>
+<style>
+   table, th, td {
       border-style: ridge;
+   }
+   body {
+      background-image: url('/static/img/base.jpg');
+   }
+   div.transbox {
+   margin: 1px;
+   background-color: rgba(255, 255, 255, 0.6);
+   border: 1px solid black;
+   }
+   div.transbox p {
+   margin: 2.5%;
+   font-weight: bold;
+   color: #000000;
    }
 </style>
 </head>
@@ -16,10 +29,12 @@
       {% block header %}{% endblock %}
    </h1>
    {% block content %}{% endblock %}
-   <p><a href="/showAnimals">Show all Animals</a></p>
-   <p><a href="/showFactions">Show all Factions</a></p>
-   <p><a href="/showTowns">Show all Towns</a></p>
-   <p><a href="/showZones">Show all Zones</a></p>
+   <div class="transbox">
+      <p><a href="/showAnimals">Show all Animals</a></p>
+      <p><a href="/showFactions">Show all Factions</a></p>
+      <p><a href="/showTowns">Show all Towns</a></p>
+      <p><a href="/showZones">Show all Zones</a></p>
+   </div>
 </body>
 
 </html>

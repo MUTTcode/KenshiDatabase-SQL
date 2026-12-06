@@ -5,7 +5,8 @@
 
 
 {% block content %}
-
+<div class="transbox">
+<p>
 <table>
   <tr>
     <th>Animal ID</th>
@@ -42,8 +43,11 @@
   </tr>
   {% endfor %}
 </table>
+</p>
+</div>
+
+<div class="transbox">
 <h3>Add New Animal</h3>
-<body>
 <p>
 <form action="">
   Animal Name: <input type="text" name="name" /><br />
@@ -54,10 +58,16 @@
   </select><br />
   Base Melee: <input type="text" name="baseMelee" /><br />
   Base Defense: <input type="text" name="baseDefense" /><br />
-  Faction ID: <input type="text" name="factionID" /><br />
+  Faction:
+    <select id="register" name="factionID">
+      {% for row in all_factions %}
+      <option value="{{row[0]}}">Faction ID: {{row[0]}} - {{row[1]}}</option>
+      {% endfor %}
+    </select><br />
   Add Animal: <button type="submit" value="SUBMIT">ADD</button>
 </form>
 </p>
-</body>
+</div>
+
 
 {% endblock %}

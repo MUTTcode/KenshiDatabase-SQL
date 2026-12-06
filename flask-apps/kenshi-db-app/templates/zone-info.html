@@ -5,68 +5,73 @@
 
 
 {% block content %}
+<div class="transbox">
+  <form action="">
+    <h2>Information for Zone: "{{zoneName}}" -- ID: {{zoneID}} <input type="hidden" name="zoneID" value="{{zoneID}}"><br /></h2>
+    Zone Name: <input type="text" name="zoneName" value="{{zoneName}}"><br />
+    Environment Arid Percentage: <input type="text" name="environArid" value="{{environArid}}"><br />
+    Environment Green Percentage: <input type="text" name="environGreen" value="{{environGreen}}"><br />
+    Environment Swamp Percentage: <input type="text" name="environSwamp" value="{{environSwamp}}"><br />
+    <input type="submit" value="UPDATE">
+  </form>
+</div>
 
-<form action="">
-  <h2>Information for Zone: "{{zoneName}}" -- ID: {{zoneID}} <input type="hidden" name="zoneID" value="{{zoneID}}"><br /></h2>
-  Zone Name: <input type="text" name="zoneName" value="{{zoneName}}"><br />
-  Environment Arid Percentage: <input type="text" name="environArid" value="{{environArid}}"><br />
-  Environment Green Percentage: <input type="text" name="environGreen" value="{{environGreen}}"><br />
-  Environment Swamp Percentage: <input type="text" name="environSwamp" value="{{environSwamp}}"><br />
-  <input type="submit" value="UPDATE">
-</form>
+<div class="transbox">
+  <h2>Animals in Zone</h2>
+  <table>
+    <tr>
+      <th>Animal ID</th>
+      <th>Animal Name</th>
+      <th>Organic/Robot</th>
+      <th>Base Melee</th>
+      <th>Base Defense</th>
+      <th>Faction ID</th>
+    </tr>
+  {% for animal in animalsInZone%}
+    <tr>
+      <td>{{animal[0]}}</td>
+      <td>{{animal[1]}}</td>
+      <td>{{animal[2]}}</td>
+      <td>{{animal[3]}}</td>
+      <td>{{animal[4]}}</td>
+      <td>{{animal[5]}}</td>
+      <td>
+        <a href="showAnimalInfo?animalID={{animal[0]}}">View Animal</a>
+      </td>
+      <td>
+        <a href="showZoneInfo?del_animal_id={{animal[0]}}&zoneID={{zoneID}}">Delete Animal</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </table>
+</div>
 
-<h2>Animals in Zone</h2>
-<table>
-  <tr>
-    <th>Animal ID</th>
-    <th>Animal Name</th>
-    <th>Organic/Robot</th>
-    <th>Base Melee</th>
-    <th>Base Defense</th>
-    <th>Faction ID</th>
-  </tr>
-{% for animal in animalsInZone%}
-  <tr>
-    <td>{{animal[0]}}</td>
-    <td>{{animal[1]}}</td>
-    <td>{{animal[2]}}</td>
-    <td>{{animal[3]}}</td>
-    <td>{{animal[4]}}</td>
-    <td>{{animal[5]}}</td>
-    <td>
-      <a href="showAnimalInfo?animalID={{animal[0]}}">View Animal</a>
-    </td>
-    <td>
-      <a href="showZoneInfo?del_animal_id={{animal[0]}}&zoneID={{zoneID}}">Delete Animal</a>
-    </td>
-  </tr>
-{% endfor %}
-</table>
-
-<h2>Towns in Zone</h2>
-<table>
-  <tr>
-    <th>Town ID</th>
-    <th>Town Name</th>
-    <th>Zone ID</th>
-    <th>Major/Not Major</th>
-    <th>Number of Buildings</th>
-    <th>Unique Building</th>
-    <th>Faction ID</th>
-  </tr>
-{% for town in townList%}
-  <tr>
-    <td>{{town[0]}}</td>
-    <td>{{town[1]}}</td>
-    <td>{{town[2]}}</td>
-    <td>{{town[3]}}</td>
-    <td>{{town[4]}}</td>
-    <td>{{town[5]}}</td>
-    <td>{{town[6]}}</td>
-    <td>
-      <a href="showTownInfo?townID={{town[0]}}">View Town</a>
-    </td>
-  </tr>
-{% endfor %}
-</table>
+<div class="transbox">
+  <h2>Towns in Zone</h2>
+  <table>
+    <tr>
+      <th>Town ID</th>
+      <th>Town Name</th>
+      <th>Zone ID</th>
+      <th>Major/Not Major</th>
+      <th>Number of Buildings</th>
+      <th>Unique Building</th>
+      <th>Faction ID</th>
+    </tr>
+  {% for town in townList%}
+    <tr>
+      <td>{{town[0]}}</td>
+      <td>{{town[1]}}</td>
+      <td>{{town[2]}}</td>
+      <td>{{town[3]}}</td>
+      <td>{{town[4]}}</td>
+      <td>{{town[5]}}</td>
+      <td>{{town[6]}}</td>
+      <td>
+        <a href="showTownInfo?townID={{town[0]}}">View Town</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </table>
+</div>
 {% endblock %}

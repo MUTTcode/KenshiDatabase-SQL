@@ -11,10 +11,14 @@ body {
     margin-left: 30px;
   }
 
- table, th, td {
-    border: 1px ridge;
+ table {
+    border: 3px ridge;
   }
 
   td:nth-child(even), th:nth-child(even) {
   background-color: #cea314a1;
+  }
+
+  td:nth-child(odd), th:nth-child(odd) {
+  background-color: #eee9d9bd;
   }

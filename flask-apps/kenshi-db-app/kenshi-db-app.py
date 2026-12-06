@@ -143,7 +143,7 @@ def showFactionInfo():
                     (factionID,)
                     )
     f_Name, f_LdrName, f_Race, f_UnqUnit = mycursor.fetchone()
-    if f_Name is None or f_LdrName is None or f_Race is None or f_UnqUnit is None:
+    if f_Name is None or f_Race is None or f_UnqUnit is None:
         return """Error - unable to find animal. <a href="/showFactions">Return to the faction list</a>"""
     #retrieve a list of towns that belong to the faction
     mycursor.execute("""SELECT towns.townID,townname,
@@ -155,7 +155,17 @@ def showFactionInfo():
                     ORDER BY townID,townname""", 
                     (factionID,)
                     )           
-    faction_towns = mycursor.fetchall()
+    factionTowns = mycursor.fetchall()
+    #retrieve a list of animals that belong to the faction
+    mycursor.execute("""SELECT animals.animalID,name,
+                    organicORrobot,baseMelee,baseDefense
+                    FROM animals
+                    JOIN factions ON animals.factionID=factions.factionID
+                    WHERE factions.factionID=%s
+                    ORDER BY animalID,name""", 
+                    (factionID,)
+                    )           
+    factionAnimals = mycursor.fetchall()
     #close mycursor and connection and return faction-info.html
     mycursor.close()
     connection.close()
@@ -165,7 +175,8 @@ def showFactionInfo():
                             factionLeaderName=f_LdrName,
                             factionRace=f_Race,
                             factionUniqueUnit=f_UnqUnit,
-                            townFactions=faction_towns
+                            faction_towns=factionTowns,
+                            faction_animals=factionAnimals
                             )
 
 
@@ -366,6 +377,11 @@ def showAnimals():
                                     animal, remove animal from 
                                     included zone first"""
                                     )
+    # pulling contents of 'factions' table to populate animalFactionID options
+    mycursor.execute("""SELECT factionID,factionName
+                    FROM factions"""
+                    )
+    allFactions = mycursor.fetchall()
     #retrieve all listed animals
     mycursor.execute("""SELECT * 
                     FROM animals"""
@@ -377,6 +393,7 @@ def showAnimals():
     connection.close()
     return render_template('animals.html',
                             animalList=allAnimals,
+                            all_factions=allFactions,
                             pageTitle=pageTitle
                             )
 
@@ -476,6 +493,16 @@ def showTowns():
                                     message="""Error deleting 
                                     town"""
                                     )
+    # pulling contents of 'zones' table to populate townZoneID options
+    mycursor.execute("""SELECT zoneID,zoneName
+                    FROM zones"""
+                    )
+    allZones = mycursor.fetchall()
+    # pulling contents of 'factions' table to populate townFactionID options
+    mycursor.execute("""SELECT factionID,factionName
+                    FROM factions"""
+                    )
+    allFactions = mycursor.fetchall()
     #retrieve all listed towns
     mycursor.execute("""SELECT * 
                     FROM towns"""
@@ -488,6 +515,8 @@ def showTowns():
                             townID=townID, 
                             townList=allTowns, 
                             pageTitle=pageTitle,
+                            all_zones=allZones,
+                            all_factions=allFactions
 
                             )
 
